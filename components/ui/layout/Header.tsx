@@ -102,10 +102,10 @@ export function Header() {
           {/* Logo: dynamically scaled for mobile/tablet/desktop */}
           <Link aria-label="Junglan Community Development Foundation Home" className="flex items-center group shrink-0 mr-2.5" href="/">
             <img
-              alt="Junglan Community Development Foundation (JCDF) Official Logo"
+              alt="Janglan Community Development Foundation (JCDF) Official Logo"
               className="w-auto object-contain cursor-pointer transition-transform group-hover:scale-105"
               style={{ height: "4.375rem", maxHeight: "74px", minHeight: "58px" }}
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMX1-WZBJbEpkM_8-kzUx_tbNTPkRZA2eHJ1daLWgkxQPnPNC9NXP-zYD-JfRk9Ue7MT43Mg1bm5T-ETgF9lPvxWvsfFpwXhZMhuV5dDirJUN7LwL0Y34TZgdR8cgfZvs6zBYlcVz_N-NfEd8fZ-5NEpryjqWjSlwahqP1QUHU2O0HBVIpzFNh8-wsAf03GqczK4nbTwkjr7q42e8kJkc8SK0VF90z1b73DggAOWYboYtHnFznpFQWdrTTnVmrvHlO8w"
+              src="/jcdf-logo-transparent.png"
             />
           </Link>
 
