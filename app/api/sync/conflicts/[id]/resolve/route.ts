@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { applyConflictResolution } from "@/lib/sync/conflict-resolver.service";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,7 @@ export async function POST(
   context: { params: Promise<{ id: string }> | { id: string } }
 ) {
   try {
+    const user = await requireAdmin();
     const rawParams = await Promise.resolve(context.params);
     const conflictId = rawParams.id;
 
@@ -40,7 +42,7 @@ export async function POST(
       resolution,
       mergedValues: body.mergedValues,
       resolutionNotes: body.resolutionNotes,
-      userId: body.userId || "admin-system",
+      userId: user.id,
     });
 
     return NextResponse.json({
@@ -49,6 +51,9 @@ export async function POST(
       message: result.message,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to resolve conflict" },
       { status: 500 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { uploadAttachmentToDrive, AttachmentModule } from "@/lib/google";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,7 @@ const ALLOWED_MIME_TYPES = new Set([
  */
 export async function POST(request: NextRequest) {
   try {
+    await requireAuth();
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
     const module = ((formData.get("module") as string) || "EXPENSE").toUpperCase() as AttachmentModule;
@@ -81,6 +83,9 @@ export async function POST(request: NextRequest) {
         : "Receipt document uploaded and securely attached to Google Drive.",
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     console.error("[DriveUploadAPI] Error:", error);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to upload document to Google Drive" },

@@ -4,6 +4,7 @@ import {
   getActiveSyncJob,
   getSyncConflicts,
 } from "@/lib/services/sync-db.service";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET() {
   try {
+    await requireAdmin();
     const [integration, activeJob, openConflicts] = await Promise.all([
       getGoogleIntegration(),
       getActiveSyncJob(),
@@ -52,6 +54,9 @@ export async function GET() {
       },
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch sync status" },
       { status: 500 }

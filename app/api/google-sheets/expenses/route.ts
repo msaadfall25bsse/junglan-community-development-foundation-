@@ -6,12 +6,17 @@ import {
   deleteExpenseFromGoogleSheet,
   GoogleSheetExpense,
 } from "@/lib/google-sheets";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export async function GET(request: NextRequest) {
   try {
+    await requireAuth();
     const expenses = await fetchGoogleSheetExpenses();
     return NextResponse.json({ success: true, data: expenses, count: expenses.length });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to load Google Sheet expenses" },
       { status: 500 }
@@ -21,6 +26,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    await requireAuth();
     const body = await request.json();
 
     if (!body.expense && !body.received) {
@@ -47,6 +53,9 @@ export async function POST(request: NextRequest) {
       data: expenseData,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to record expense in Google Sheet" },
       { status: 500 }
@@ -56,6 +65,7 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
+    await requireAuth();
     const body = await request.json();
     const id = body.id || `exp-${body.rowIndex || Date.now()}`;
 
@@ -78,6 +88,9 @@ export async function PUT(request: NextRequest) {
       data: expenseData,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to update expense in Google Sheet" },
       { status: 500 }
@@ -87,6 +100,7 @@ export async function PUT(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
+    await requireAdmin();
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
     const date = searchParams.get("date");
@@ -109,6 +123,9 @@ export async function DELETE(request: NextRequest) {
       message: res.message,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to delete expense from Google Sheet" },
       { status: 500 }

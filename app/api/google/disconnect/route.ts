@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { disconnectGoogleIntegration } from "@/lib/google/google-connection.service";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -9,9 +10,13 @@ export const dynamic = "force-dynamic";
  */
 export async function POST() {
   try {
+    await requireAdmin();
     const result = await disconnectGoogleIntegration();
     return NextResponse.json(result);
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       {
         success: false,

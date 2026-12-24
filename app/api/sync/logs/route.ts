@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listSyncLogs } from "@/lib/services/sync-db.service";
 import { SyncLogStatus, SyncRecordType, SyncDirection } from "@/types/sync";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(request: NextRequest) {
   try {
+    await requireAdmin();
     const { searchParams } = new URL(request.url);
     const status = (searchParams.get("status") as SyncLogStatus) || undefined;
     const recordType = (searchParams.get("recordType") as SyncRecordType) || undefined;
@@ -38,6 +40,9 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch sync logs" },
       { status: 500 }

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getActiveSyncJob } from "@/lib/services/sync-db.service";
 import { SyncEngine } from "@/lib/sync/sync-engine.service";
 import { SyncDirection } from "@/types/sync";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,7 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: NextRequest) {
   try {
+    const user = await requireAdmin();
     // 1. Check Concurrency Lock
     const activeJob = await getActiveSyncJob();
     if (activeJob) {
@@ -35,7 +37,7 @@ export async function POST(request: NextRequest) {
     const rawDirection = (body.direction || "BIDIRECTIONAL").toUpperCase();
     const scope = body.scope || "ALL";
     const yearPeriodId = body.yearPeriodId || "2026";
-    const userId = body.userId || "admin-system";
+    const userId = user.id;
 
     const dirMap: Record<string, SyncDirection> = {
       DB_TO_SHEET: "OUTBOUND",
@@ -71,6 +73,9 @@ export async function POST(request: NextRequest) {
       message: summary.message,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to execute synchronization" },
       { status: 500 }

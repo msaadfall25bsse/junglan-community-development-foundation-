@@ -7,9 +7,11 @@ import {
   searchGoogleSheetRecords,
   GoogleSheetTrip,
 } from "@/lib/google-sheets";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export async function GET(request: NextRequest) {
   try {
+    await requireAuth();
     const { searchParams } = new URL(request.url);
     const query = searchParams.get("q");
 
@@ -21,6 +23,9 @@ export async function GET(request: NextRequest) {
     const trips = await fetchGoogleSheetTrips();
     return NextResponse.json({ success: true, data: trips, count: trips.length });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to load Google Sheet trips" },
       { status: 500 }
@@ -30,6 +35,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    await requireAuth();
     const body = await request.json();
     const tripNo = body.no ? String(body.no).trim() : body.sNo ? String(body.sNo).trim() : "";
 
@@ -83,6 +89,9 @@ export async function POST(request: NextRequest) {
       data: tripData,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to record trip in Google Sheet" },
       { status: 500 }
@@ -92,6 +101,7 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
+    await requireAuth();
     const body = await request.json();
     const tripNo = body.no ? String(body.no).trim() : body.sNo ? String(body.sNo).trim() : "";
 
@@ -145,6 +155,9 @@ export async function PUT(request: NextRequest) {
       data: tripData,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to update trip in Google Sheet" },
       { status: 500 }
@@ -154,6 +167,7 @@ export async function PUT(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
+    await requireAdmin();
     const { searchParams } = new URL(request.url);
     const tripNo = searchParams.get("no") || searchParams.get("sNo");
 
@@ -170,6 +184,9 @@ export async function DELETE(request: NextRequest) {
       message: res.message,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to delete trip from Google Sheet" },
       { status: 500 }

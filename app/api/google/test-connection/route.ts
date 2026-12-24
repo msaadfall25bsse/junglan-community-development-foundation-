@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { testGoogleConnection } from "@/lib/google/google-connection.service";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
  */
 export async function POST() {
   try {
+    await requireAdmin();
     const startTime = Date.now();
     const report = await testGoogleConnection();
     const durationMs = Date.now() - startTime;
@@ -22,6 +24,9 @@ export async function POST() {
       message: report.message,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       {
         success: false,

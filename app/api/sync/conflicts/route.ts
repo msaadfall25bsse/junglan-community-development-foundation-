@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSyncConflicts } from "@/lib/services/sync-db.service";
 import { ConflictStatus, SyncRecordType } from "@/types/sync";
+import { requireAdmin, requireAuth } from "@/lib/auth/server-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(request: NextRequest) {
   try {
+    await requireAdmin();
     const { searchParams } = new URL(request.url);
     const statusParam = searchParams.get("status") || "OPEN";
     const recordTypeParam = searchParams.get("recordType") as SyncRecordType | null;
@@ -41,6 +43,9 @@ export async function GET(request: NextRequest) {
       count: parsedConflicts.length,
     });
   } catch (error: any) {
+    if (error?.statusCode === 401 || error?.statusCode === 403) {
+      return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode });
+    }
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch sync conflicts" },
       { status: 500 }

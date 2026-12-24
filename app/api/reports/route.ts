@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { getReports, createReport } from "@/lib/services";
 import { apiCreated, apiSuccess, handleApiError } from "@/lib/api";
+import { requirePermission } from "@/lib/auth/server-auth";
 
 export async function GET(req: NextRequest) {
   try {
@@ -14,6 +15,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    await requirePermission("REPORTS_GENERATE");
     const body = await req.json();
     const report = await createReport(body);
     return apiCreated(report, "Transparency report added successfully.");

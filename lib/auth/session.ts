@@ -16,17 +16,23 @@ import { SessionPayload, SessionPayloadSchema } from "@/lib/validation/auth.sche
 
 const SESSION_DURATION_SECONDS = 8 * 60 * 60; // 8 hours
 
-const DEFAULT_AUTH_SECRET = "jcdf-auth-secret-foundation-2026-production-fallback-key-32chars";
 
 function getAuthSecret(): Uint8Array {
+  // Phase 1 security: no hardcoded fallback secret. A missing/short secret
+  // must fail loudly instead of silently signing sessions with a known key.
   const secret =
     (process.env.AUTH_SECRET && process.env.AUTH_SECRET.length >= 32
       ? process.env.AUTH_SECRET
       : null) ||
     (process.env.NEXTAUTH_SECRET && process.env.NEXTAUTH_SECRET.length >= 32
       ? process.env.NEXTAUTH_SECRET
-      : null) ||
-    DEFAULT_AUTH_SECRET;
+      : null);
+
+  if (!secret) {
+    throw new Error(
+      "AUTH_SECRET (or NEXTAUTH_SECRET) must be set to a random value of at least 32 characters. Refusing to sign/verify sessions without it."
+    );
+  }
 
   return new TextEncoder().encode(secret);
 }
