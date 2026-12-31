@@ -1,28 +1,31 @@
 import React from "react";
-import { FOUNDATION_INFO } from "@/data/content";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export function OrganizationStructuredData() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "NGO",
-    name: FOUNDATION_INFO.name,
-    alternateName: FOUNDATION_INFO.shortName,
-    url: "https://junglanfoundation.org",
-    logo: "https://junglanfoundation.org/favicon.ico",
-    description: FOUNDATION_INFO.description,
-    telephone: FOUNDATION_INFO.hotline,
-    email: FOUNDATION_INFO.email,
+    name: SITE_CONFIG.foundation.name,
+    alternateName: SITE_CONFIG.foundation.shortName,
+    description: SITE_CONFIG.foundation.description,
+    ...(SITE_CONFIG.foundation.websiteUrl
+      ? {
+          url: SITE_CONFIG.foundation.websiteUrl,
+          logo: `${SITE_CONFIG.foundation.websiteUrl}/jcdf-logo-transparent.png`,
+        }
+      : {}),
+    ...(SITE_CONFIG.contact.phone
+      ? { telephone: SITE_CONFIG.contact.phone }
+      : {}),
+    ...(SITE_CONFIG.contact.email ? { email: SITE_CONFIG.contact.email } : {}),
+    ...(Object.values(SITE_CONFIG.socialLinks).some(Boolean)
+      ? { sameAs: Object.values(SITE_CONFIG.socialLinks).filter(Boolean) }
+      : {}),
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Junglan, District Mansehra",
-      addressRegion: "Khyber Pakhtunkhwa",
+      addressLocality: SITE_CONFIG.foundation.location,
       addressCountry: "PK",
     },
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "District Mansehra & Hazara Division, Khyber Pakhtunkhwa, Pakistan",
-    },
-    nonprofitStatus: "Nonprofit501c3",
   };
 
   return (
@@ -37,9 +40,11 @@ export function WebsiteStructuredData() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: FOUNDATION_INFO.name,
-    url: "https://junglanfoundation.org",
-    description: FOUNDATION_INFO.tagline,
+    name: SITE_CONFIG.foundation.name,
+    ...(SITE_CONFIG.foundation.websiteUrl
+      ? { url: SITE_CONFIG.foundation.websiteUrl }
+      : {}),
+    description: SITE_CONFIG.foundation.description,
   };
 
   return (

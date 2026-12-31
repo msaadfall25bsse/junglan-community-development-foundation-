@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,30 +15,41 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const publicWebsiteUrl = SITE_CONFIG.foundation.websiteUrl;
+
 export const metadata: Metadata = {
+  ...(publicWebsiteUrl ? { metadataBase: new URL(publicWebsiteUrl) } : {}),
   title: {
-    default: "Junglan Community Development Foundation",
-    template: "%s | Junglan Community Development Foundation",
+    default: SITE_CONFIG.foundation.name,
+    template: `%s | ${SITE_CONFIG.foundation.name}`,
   },
-  description:
-    "Empowering rural and local communities through accessible emergency healthcare, sustainable olive agriculture, and long-term socio-economic development.",
+  description: SITE_CONFIG.foundation.description,
   keywords: [
-    "Junglan Community Development Foundation",
-    "Nonprofit Healthcare",
-    "Emergency Ambulance Service",
-    "Sustainable Agriculture",
-    "Olive Farming",
+    SITE_CONFIG.foundation.name,
+    "Ambulance Service",
     "Community Development",
-    "Pakistan Charity",
+    "Mansehra",
+    "Pakistan",
   ],
-  authors: [{ name: "Junglan Community Development Foundation" }],
+  authors: [{ name: SITE_CONFIG.foundation.name }],
   openGraph: {
-    title: "Junglan Community Development Foundation",
-    description:
-      "Empowering communities with healthcare accessibility, agricultural sustainability, and transparent stewardship.",
+    title: SITE_CONFIG.foundation.name,
+    description: SITE_CONFIG.foundation.description,
     type: "website",
-    locale: "en_US",
-    siteName: "Junglan Community Development Foundation",
+    locale: "en_PK",
+    siteName: SITE_CONFIG.foundation.name,
+    ...(publicWebsiteUrl
+      ? {
+          images: [
+            {
+              url: "/jcdf-logo-transparent.png",
+              width: 838,
+              height: 768,
+              alt: SITE_CONFIG.foundation.name,
+            },
+          ],
+        }
+      : {}),
   },
 };
 
@@ -70,7 +82,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
         />
       </head>
-      <body className="min-h-screen flex flex-col font-sans antialiased custom-pattern-bg text-slate-900">
+      <body className="min-h-screen flex flex-col bg-background font-sans text-body text-body-md antialiased custom-pattern-bg">
         {children}
       </body>
     </html>

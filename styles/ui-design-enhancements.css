@@ -173,8 +173,8 @@
 
 .ui-brutalist-accent {
   background: #f8fafc;
-  border: 2px solid #1e5631;
-  box-shadow: 4px 4px 0px 0px #1e5631;
+  border: 2px solid var(--jcdf-primary);
+  box-shadow: 4px 4px 0px 0px var(--jcdf-primary);
 }
 
 /* ------------------------------------------------------------------------------

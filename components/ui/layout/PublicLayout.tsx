@@ -8,7 +8,7 @@ export interface PublicLayoutProps {
 
 export function PublicLayout({ children }: PublicLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-sky-100 selection:text-sky-900">
+    <div className="min-h-screen flex flex-col bg-background text-body selection:bg-light-green selection:text-primary">
       <Header />
       <main className="flex-1 flex flex-col">{children}</main>
       <Footer />

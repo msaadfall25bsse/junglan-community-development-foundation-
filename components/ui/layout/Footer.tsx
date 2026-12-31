@@ -1,186 +1,138 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
+import { Logo } from "@/components/common/Logo";
+import { SITE_CONFIG } from "@/lib/site-config";
+
+const QUICK_LINKS = [
+  { label: "About us", href: "/about" },
+  { label: "Our work", href: "/our-work" },
+  { label: "Ambulance service", href: "/ambulance-service" },
+  { label: "Agriculture", href: "/agriculture" },
+  { label: "Impact", href: "/impact" },
+  { label: "Donate", href: "/donate" },
+];
+
+const LEGAL_LINKS = [
+  { label: "Privacy policy", href: "/privacy-policy" },
+  { label: "Terms of operations", href: "/terms-of-operations" },
+  { label: "SECP filings", href: "/secp-filings" },
+];
+
+const SOCIAL_LINKS = [
+  { label: "Facebook", href: SITE_CONFIG.socialLinks.facebook },
+  { label: "Instagram", href: SITE_CONFIG.socialLinks.instagram },
+  { label: "TikTok", href: SITE_CONFIG.socialLinks.tiktok },
+].filter((social) => social.href);
 
 export function Footer() {
+  const whatsappDigits = SITE_CONFIG.developerCredit.whatsapp.replace(/\D/g, "");
+
   return (
-    <footer className="bg-navy-deep text-surface border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-[10px] py-10 sm:py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* Foundation Brand & CUIN Column */}
-          <div className="sm:col-span-2 lg:col-span-4 space-y-3 sm:space-y-4">
-            <div className="inline-block">
-              <Link href="/">
-                <img
-                  alt="Junglan Community Development Foundation Logo"
-                  className="w-auto object-contain block"
-                  style={{
-                    height: "8rem",
-                    maxHeight: "140px",
-                    minHeight: "115px",
-                    width: "auto",
-                  }}
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMX1-WZBJbEpkM_8-kzUx_tbNTPkRZA2eHJ1daLWgkxQPnPNC9NXP-zYD-JfRk9Ue7MT43Mg1bm5T-ETgF9lPvxWvsfFpwXhZMhuV5dDirJUN7LwL0Y34TZgdR8cgfZvs6zBYlcVz_N-NfEd8fZ-5NEpryjqWjSlwahqP1QUHU2O0HBVIpzFNh8-wsAf03GqczK4nbTwkjr7q42e8kJkc8SK0VF90z1b73DggAOWYboYtHnFznpFQWdrTTnVmrvHlO8w"
-                />
-              </Link>
-            </div>
-            <p className="text-slate-300 text-xs sm:text-body-sm leading-relaxed max-w-sm">
-              Junglan Community Development Foundation is a non-profit registered under the laws of Pakistan with the Securities and Exchange Commission of Pakistan (SECP CUIN: 0348227).
-            </p>
-            <div className="pt-1">
-              <span
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-secondary-fixed border border-white/10 text-xs font-mono font-bold"
-                style={{
-                  background: "rgb(15, 43, 72)",
-                  borderColor: "rgba(30, 86, 49, 0.5)",
-                  color: "rgb(177, 240, 206)",
-                }}
-              >
-                <span className="material-symbols-outlined text-sm">verified</span> SECP CUIN: 0348227
-              </span>
-            </div>
-          </div>
+    <footer className="bg-dark-green text-white">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8 lg:py-12">
+        <div className="space-y-4 sm:col-span-2 lg:col-span-1">
+          <Logo variant="full" className="w-fit transition-opacity hover:opacity-90" />
+          <p className="max-w-md text-sm leading-7 text-white/80">
+            {SITE_CONFIG.foundation.description}
+          </p>
+        </div>
 
-          {/* OPERATIONAL PILLARS Column */}
-          <div className="sm:col-span-1 lg:col-span-4 space-y-3 sm:space-y-4">
-            <div className="text-[11px] sm:text-xs font-label-uppercase text-secondary-fixed uppercase tracking-wider font-bold">
-              OPERATIONAL PILLARS
-            </div>
-            <ul className="space-y-2 text-xs sm:text-body-sm text-slate-300 font-medium">
-              <li>
+        <nav aria-label="Footer quick links">
+          <h2 className="mb-3 text-sm font-bold text-white">Quick links</h2>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-1">
+            {QUICK_LINKS.map((link) => (
+              <li key={link.href}>
                 <Link
-                  className="hover:text-white transition-colors flex items-center gap-2 py-0.5"
-                  href="/ambulance-service"
+                  href={link.href}
+                  className="inline-flex min-h-10 items-center text-sm text-white/75 transition-colors hover:text-white"
                 >
-                  <span className="material-symbols-outlined text-xs text-secondary-fixed">
-                    arrow_forward
-                  </span>{" "}
-                  Ambulance Service
+                  {link.label}
                 </Link>
               </li>
-              <li>
-                <Link
-                  className="hover:text-white transition-colors flex items-center gap-2 py-0.5"
-                  href="/agriculture"
-                >
-                  <span className="material-symbols-outlined text-xs text-secondary-fixed">
-                    arrow_forward
-                  </span>{" "}
-                  Agriculture &amp; Rural Development
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:text-white transition-colors flex items-center gap-2 py-0.5"
-                  href="/our-work"
-                >
-                  <span className="material-symbols-outlined text-xs text-secondary-fixed">
-                    arrow_forward
-                  </span>{" "}
-                  Our Work &amp; Focus Areas
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:text-white transition-colors flex items-center gap-2 py-0.5"
-                  href="/impact"
-                >
-                  <span className="material-symbols-outlined text-xs text-secondary-fixed">
-                    arrow_forward
-                  </span>{" "}
-                  Impact, Audits &amp; Transparency
-                </Link>
-              </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
+        </nav>
 
-          {/* GOVERNANCE & CONTACT Column */}
-          <div className="sm:col-span-1 lg:col-span-4 space-y-3 sm:space-y-4">
-            <div className="text-[11px] sm:text-xs font-label-uppercase text-secondary-fixed uppercase tracking-wider font-bold">
-              GOVERNANCE &amp; CONTACT
+        <div>
+          <h2 className="mb-3 text-sm font-bold text-white">Contact</h2>
+          <p className="text-sm leading-6 text-white/75">
+            {SITE_CONFIG.foundation.location}
+          </p>
+          {SITE_CONFIG.contact.phone && (
+            <a
+              className="mt-1 inline-flex min-h-11 items-center text-sm text-white/75 transition-colors hover:text-white"
+              href={`tel:${SITE_CONFIG.contact.phone}`}
+            >
+              {SITE_CONFIG.contact.phone}
+            </a>
+          )}
+          {SITE_CONFIG.contact.email && (
+            <a
+              className="mt-1 inline-flex min-h-11 items-center break-all text-sm text-white/75 transition-colors hover:text-white"
+              href={`mailto:${SITE_CONFIG.contact.email}`}
+            >
+              {SITE_CONFIG.contact.email}
+            </a>
+          )}
+          {SOCIAL_LINKS.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center text-sm text-white/75 transition-colors hover:text-white"
+                >
+                  {social.label}
+                </a>
+              ))}
             </div>
-            <ul className="space-y-2 text-xs sm:text-body-sm text-slate-300">
-              <li>
-                <Link
-                  className="hover:text-white transition-colors flex items-center gap-2 text-xs py-0.5"
-                  href="/impact#at-a-glance"
-                >
-                  <span className="material-symbols-outlined text-xs text-secondary-fixed">
-                    description
-                  </span>{" "}
-                  Audit Pipeline &amp; Field Records
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:text-white transition-colors flex items-center gap-2 text-xs py-0.5"
-                  href="/about"
-                >
-                  <span className="material-symbols-outlined text-xs text-secondary-fixed">
-                    gavel
-                  </span>{" "}
-                  SECP Governance Framework
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:text-white transition-colors flex items-center gap-2 text-xs py-0.5"
-                  href="/impact#transparency"
-                >
-                  <span className="material-symbols-outlined text-xs text-secondary-fixed">
-                    verified_user
-                  </span>{" "}
-                  Financial Transparency Pledge
-                </Link>
-              </li>
-              <li className="pt-2 border-t border-white/10 text-xs text-slate-300 leading-relaxed">
-                <span className="block text-slate-400 font-label-uppercase uppercase text-[10px] tracking-wider mb-0.5">
-                  Valley Desk Location:
-                </span>
-                Junglan Base Camp, Tehsil Baffa Pakhal, Mansehra, KP, Pakistan
-              </li>
-              <li className="text-xs text-slate-300">
-                <br />
-              </li>
-            </ul>
-          </div>
+          )}
         </div>
       </div>
 
-      {/* Bottom Legal Bar */}
-      <div className="border-t border-white/10 py-5 bg-navy-deep/80 text-[11px] sm:text-xs text-slate-400">
-        <div className="max-w-7xl mx-auto px-[10px] flex flex-col gap-3 text-center md:text-left">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
-            <div className="leading-relaxed">
-              © 2026 Junglan Community Development Foundation (JCDF). All rights reserved. Registered under SECP CUIN 0348227.
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] sm:text-xs">
-              <Link className="hover:text-white transition-colors" href="/privacy-policy">
-                Privacy Policy
-              </Link>
-              <span>•</span>
-              <Link className="hover:text-white transition-colors" href="/terms-of-operations">
-                Terms of Operations
-              </Link>
-              <span>•</span>
-              <Link className="hover:text-white transition-colors" href="/secp-filings">
-                SECP Filings
-              </Link>
-            </div>
-          </div>
-          <div className="w-full border-t border-white/5 pt-3 flex items-center justify-center text-center text-[11px] sm:text-xs text-slate-400 font-normal">
-            <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
-              Developed by: <span className="font-medium text-slate-300">Muhammad Saad</span>{" "}
-              <span className="text-slate-600">·</span> Contact:{" "}
-              <a
-                href="tel:+923158960026"
-                className="text-slate-300 hover:text-white transition-colors underline decoration-slate-600 hover:decoration-slate-300 underline-offset-2 font-mono"
+      <div className="border-t border-white/15">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-4 px-4 py-5 text-center sm:px-6 md:flex-row md:justify-between md:text-left lg:px-8">
+          <p className="text-xs leading-5 text-white/65">
+            © {new Date().getFullYear()} {SITE_CONFIG.foundation.name}. All
+            rights reserved.
+          </p>
+          <nav
+            aria-label="Legal links"
+            className="flex flex-wrap justify-center gap-x-4 gap-y-1"
+          >
+            {LEGAL_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-10 items-center text-xs text-white/70 transition-colors hover:text-white"
               >
-                +92 315 8960026
-              </a>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-2 px-4 py-4 text-center sm:px-6 sm:flex-row sm:text-left lg:px-8">
+          <p className="text-sm text-white/80">
+            Presented by:{" "}
+            <span className="font-semibold text-white">
+              {SITE_CONFIG.developerCredit.name}
             </span>
-          </div>
+          </p>
+          <a
+            href={`https://wa.me/${whatsappDigits}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`WhatsApp ${SITE_CONFIG.developerCredit.name} at ${SITE_CONFIG.developerCredit.whatsapp}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm text-white/80 transition-colors hover:text-white"
+          >
+            <MessageCircle aria-hidden="true" className="h-4 w-4" />
+            <span>WhatsApp: {SITE_CONFIG.developerCredit.whatsapp}</span>
+          </a>
         </div>
       </div>
     </footer>

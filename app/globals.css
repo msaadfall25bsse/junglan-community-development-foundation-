@@ -17,8 +17,8 @@
   --font-label-md: var(--font-inter), "Inter", sans-serif;
   --font-label-uppercase: var(--font-inter), "Inter", sans-serif;
 
-  --text-body-md: 15px;
-  --text-body-md--line-height: 24px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.7;
   --text-body-sm: 13px;
   --text-body-sm--line-height: 20px;
   --text-body-lg: 18px;
@@ -41,36 +41,52 @@
   --text-headline-xl-mobile--line-height: 40px;
   --text-stat-display: 40px;
   --text-stat-display--line-height: 44px;
+
+  --color-primary: var(--jcdf-primary);
+  --color-primary-hover: var(--jcdf-primary-hover);
+  --color-secondary: var(--jcdf-secondary);
+  --color-secondary-dark: var(--jcdf-secondary-dark);
+  --color-emergency: var(--jcdf-emergency);
+  --color-emergency-hover: var(--jcdf-emergency-hover);
+  --color-dark-green: var(--jcdf-dark-green);
+  --color-heading: var(--jcdf-heading);
+  --color-body: var(--jcdf-body);
+  --color-muted: var(--jcdf-muted);
+  --color-border: var(--jcdf-border);
+  --color-surface: var(--jcdf-surface);
+  --color-background: var(--jcdf-background);
+  --color-light-green: var(--jcdf-light-green);
+  --color-light-blue: var(--jcdf-light-blue);
+  --color-light-red: var(--jcdf-light-red);
+
+  --color-primary-light: var(--jcdf-light-green);
+  --color-primary-border: var(--jcdf-border);
+  --color-navy: var(--jcdf-heading);
+  --color-charcoal: var(--jcdf-body);
+  --color-surface-bg: var(--jcdf-background);
+  --color-surface-subtle: var(--jcdf-light-green);
+  --color-surface-card: var(--jcdf-surface);
+  --color-accent-emergency: var(--jcdf-emergency);
+  --color-accent-emergency-bg: var(--jcdf-light-red);
 }
 
-/* ==============================================================================
-   DESIGN SYSTEM BASELINE — JUNGLAN COMMUNITY DEVELOPMENT FOUNDATION
-   ==============================================================================
-   Visual Direction (Per Section 17 of Project Specification):
-   - Primary: Sky Blue (#0284c7 / #0ea5e9)
-   - Secondary / Base: White (#ffffff)
-   - Contrast / Hierarchy: Dark Navy & Dark Charcoal (#0f172a / #1e293b)
-   - Supporting / Surfaces: Very Light Blue (#f0f9ff / #e0f2fe)
-   - Controlled Emergency Accent: Red (#ef4444) strictly for urgency badges
-   - Rule: Do NOT turn the entire design into a red ambulance-dominated site.
-============================================================================== */
-
 :root {
-  --color-primary: #0284c7;
-  --color-primary-hover: #0369a1;
-  --color-primary-light: #f0f9ff;
-  --color-primary-border: #bae6fd;
-
-  --color-navy: #0f172a;
-  --color-charcoal: #1e293b;
-  --color-muted: #64748b;
-
-  --color-surface-bg: #ffffff;
-  --color-surface-subtle: #f8fafc;
-  --color-surface-card: #ffffff;
-
-  --color-accent-emergency: #ef4444;
-  --color-accent-emergency-bg: #fef2f2;
+  --jcdf-primary: #1c5e30;
+  --jcdf-primary-hover: #247a3e;
+  --jcdf-secondary: #1154a2;
+  --jcdf-secondary-dark: #0c3f7a;
+  --jcdf-emergency: #de2530;
+  --jcdf-emergency-hover: #b91c26;
+  --jcdf-dark-green: #0f3d20;
+  --jcdf-heading: #14231b;
+  --jcdf-body: #37423c;
+  --jcdf-muted: #6b7770;
+  --jcdf-border: #dce6df;
+  --jcdf-surface: #ffffff;
+  --jcdf-background: #f8faf8;
+  --jcdf-light-green: #e8f3ec;
+  --jcdf-light-blue: #e7f0fa;
+  --jcdf-light-red: #fdecec;
 }
 
 /* JCDF Editorial Mountain Stewardship Typography Tokens */
@@ -129,8 +145,8 @@
 
 @media (min-width: 640px) {
   .sm\:text-body-md {
-    font-size: 15px !important;
-    line-height: 24px !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
   }
   .sm\:text-body-sm {
     font-size: 13px !important;
@@ -170,8 +186,8 @@
     font-weight: 700 !important;
   }
   .md\:text-body-md {
-    font-size: 15px !important;
-    line-height: 24px !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
   }
   .md\:text-body-sm {
     font-size: 13px !important;
@@ -185,8 +201,8 @@
 
 @media (min-width: 1024px) {
   .lg\:text-body-md {
-    font-size: 15px !important;
-    line-height: 24px !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
   }
   .lg\:text-body-sm {
     font-size: 13px !important;
@@ -238,8 +254,8 @@
 }
 
 .text-body-md {
-  font-size: 15px !important;
-  line-height: 24px !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
   font-weight: 400;
 }
 

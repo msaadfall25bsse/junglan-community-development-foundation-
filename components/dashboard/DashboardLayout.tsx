@@ -28,6 +28,8 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { Logo } from "@/components/common/Logo";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export interface NavItem {
   label: string;
@@ -149,7 +151,7 @@ export function DashboardLayout({
     : "OP";
 
   return (
-    <div className="min-h-screen bg-slate-100/70 text-slate-800 flex flex-col antialiased">
+    <div className="min-h-screen bg-background text-body flex flex-col antialiased">
       {/* Top Bar for Dashboards */}
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-2xs">
         <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -164,19 +166,20 @@ export function DashboardLayout({
               <Menu className="w-5 h-5" />
             </button>
 
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-sky-700 flex items-center justify-center text-white font-bold text-sm shadow-xs">
-                J
-              </div>
+            <div className="flex items-center gap-2.5">
+              <Logo
+                variant="iconOnly"
+                className="rounded-xl border border-border bg-white p-0.5"
+              />
               <div className="hidden sm:block">
-                <div className="font-extrabold text-slate-900 text-sm tracking-tight leading-tight">
-                  Junglan Community Development Foundation
+                <div className="font-extrabold text-heading text-sm tracking-tight leading-tight">
+                  {SITE_CONFIG.foundation.name}
                 </div>
                 <div className="text-[10px] text-slate-500 font-medium">
                   {role === "ADMIN" ? "Governance & Operations" : "Field Operations Portal"}
                 </div>
               </div>
-            </Link>
+            </div>
           </div>
 
           {/* Center / Search placeholder (Desktop) */}
@@ -214,9 +217,11 @@ export function DashboardLayout({
               <span className="text-xs font-bold text-slate-900 leading-tight">
                 {currentUser?.name || (role === "ADMIN" ? "Administrator" : "Data Officer")}
               </span>
-              <span className="text-[10px] text-slate-500">
-                {currentUser?.email || (role === "ADMIN" ? "admin@junglan.org" : "dataentry@junglan.org")}
-              </span>
+              {currentUser?.email && (
+                <span className="text-[10px] text-slate-500">
+                  {currentUser.email}
+                </span>
+              )}
             </div>
 
             {/* Role Badge */}
@@ -253,6 +258,9 @@ export function DashboardLayout({
         {/* Desktop Sidebar */}
         <aside className="hidden lg:block w-64 shrink-0">
           <div className="sticky top-22 bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 space-y-6">
+            <div className="flex justify-center rounded-xl bg-dark-green p-2">
+              <Logo variant="full" className="rounded-lg bg-white p-2" />
+            </div>
             {/* Context card */}
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">
@@ -284,7 +292,7 @@ export function DashboardLayout({
                     className={cn(
                       "flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150",
                       isActive
-                        ? "bg-sky-50 text-sky-700 font-bold border border-sky-200/80 shadow-2xs"
+                        ? "bg-light-green text-primary font-bold border border-border shadow-2xs"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                     )}
                   >
@@ -292,7 +300,7 @@ export function DashboardLayout({
                       <Icon
                         className={cn(
                           "w-4 h-4",
-                          isActive ? "text-sky-700" : "text-slate-400"
+                          isActive ? "text-primary" : "text-slate-400"
                         )}
                       />
                       <span>{item.label}</span>
@@ -317,9 +325,11 @@ export function DashboardLayout({
                   <div className="text-xs font-bold text-slate-800 truncate">
                     {currentUser?.name || (role === "ADMIN" ? "Administrator" : "Data Officer")}
                   </div>
-                  <div className="text-[10px] text-slate-400 truncate">
-                    {currentUser?.email || (role === "ADMIN" ? "admin@junglan.org" : "dataentry@junglan.org")}
-                  </div>
+                  {currentUser?.email && (
+                    <div className="text-[10px] text-slate-400 truncate">
+                      {currentUser.email}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -348,8 +358,14 @@ export function DashboardLayout({
               <div>
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
                   <div>
-                    <div className="font-bold text-slate-900 text-sm">
-                      Junglan Community Development Foundation
+                    <div className="flex items-center gap-2.5">
+                      <Logo
+                        variant="iconOnly"
+                        className="rounded-xl border border-border bg-white p-0.5"
+                      />
+                      <div className="font-bold text-slate-900 text-sm">
+                        {SITE_CONFIG.foundation.name}
+                      </div>
                     </div>
                     <div className="text-xs text-slate-500">
                       {roleMeta[role].badge}
@@ -376,7 +392,7 @@ export function DashboardLayout({
                         className={cn(
                           "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold",
                           isActive
-                            ? "bg-sky-50 text-sky-700 font-bold border border-sky-200"
+                            ? "bg-light-green text-primary font-bold border border-border"
                             : "text-slate-700 hover:bg-slate-50"
                         )}
                       >
@@ -404,9 +420,11 @@ export function DashboardLayout({
                     <div className="text-xs font-bold text-slate-800 truncate">
                       {currentUser?.name || (role === "ADMIN" ? "Administrator" : "Data Officer")}
                     </div>
-                    <div className="text-[10px] text-slate-400 truncate">
-                      {currentUser?.email || (role === "ADMIN" ? "admin@junglan.org" : "dataentry@junglan.org")}
-                    </div>
+                    {currentUser?.email && (
+                      <div className="text-[10px] text-slate-400 truncate">
+                        {currentUser.email}
+                      </div>
+                    )}
                   </div>
                 </div>
 
